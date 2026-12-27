@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zafran Service Elektronik</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:#e8e4d8;
+    color:#222;
+    overflow:hidden;
+  }
+  .menu {
+    position:fixed; top:0; left:0; right:0; z-index:20;
+    display:flex; justify-content:center; gap:6px;
+    padding:10px 8px;
+    background:#fffdf4;
+    border-bottom:2px solid #222;
+  }
+  .menu button {
+    font-family:inherit;
+    font-weight:bold;
+    font-size:13px;
+    padding:8px 12px;
+    border:1.5px solid #14418c;
+    background:#fff;
+    color:#14418c;
+    cursor:pointer;
+  }
+  .menu button.aktif { background:#14418c; color:#fff; }
+
+  .geser {
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    height:100dvh;
+    scrollbar-width:none;
+  }
+  .geser::-webkit-scrollbar { display:none; }
+  .halaman {
+    flex:0 0 100%;
+    scroll-snap-align:start;
+    overflow-y:auto;
+    padding:74px 14px 80px;
+  }
+  .kertas {
+    max-width:520px;
+    margin:0 auto;
+    background:#fffdf4;
+    border:2px solid #222;
+    box-shadow:5px 5px 0 #222;
+    padding:26px 20px 30px;
+  }
+  .atas { text-align:center; border-bottom:3px double #222; padding-bottom:18px; }
+  .atas small { letter-spacing:2px; font-size:12px; color:#555; }
+  h1 {
+    font-family: Georgia, serif;
+    font-size:34px; line-height:1.15;
+    color:#14418c; margin:8px 0 4px;
+  }
+  h1 span { color:#c1272d; }
+  .slogan { font-style:italic; color:#444; font-size:15px; }
+  .panggil {
+    display:inline-block; margin-top:14px;
+    background:#c1272d; color:#fff;
+    font-weight:bold; font-size:13px;
+    padding:6px 14px; transform:rotate(-1.5deg);
+  }
+  h2 {
+    font-size:18px; margin:28px 0 12px;
+    padding-bottom:6px;
+    border-bottom:2px solid #14418c;
+    color:#14418c;
+  }
+  p { line-height:1.65; font-size:15px; margin-bottom:12px; }
+  ul.layanan { list-style:none; }
+  ul.layanan li {
+    padding:13px 4px;
+    border-bottom:1px dotted #999;
+    cursor:pointer; font-size:16px;
+  }
+  ul.layanan li:active { background:#fff3c4; }
+  .catatan { font-size:13px; color:#666; font-style:italic; margin-top:10px; }
+  .kotak { border:2px dashed #888; background:#fff; padding:16px; margin-top:14px; }
+  label { display:block; font-size:13px; font-weight:bold; margin:14px 0 5px; }
+  label:first-child { margin-top:0; }
+  input, select, textarea {
+    width:100%; padding:12px;
+    border:1.5px solid #555; background:#fff;
+    font-size:15px; font-family:inherit;
+    border-radius:3px; outline:none;
+  }
+  input:focus, select:focus, textarea:focus { border-color:#14418c; background:#f4f8ff; }
+  .tombol {
+    display:block; width:100%; margin-top:16px; padding:15px;
+    text-align:center; font-size:16px; font-weight:bold;
+    text-decoration:none; border:2px solid #222;
+    box-shadow:3px 3px 0 #222; cursor:pointer; font-family:inherit;
+  }
+  .tombol:active { transform:translate(3px,3px); box-shadow:none; }
+  .wa { background:#1e9e4a; color:#fff; }
+  .wa2 { background:#fff; color:#1e7a38; }
+  .maps { background:#f2c230; color:#222; }
+  table.kontak { width:100%; border-collapse:collapse; font-size:15px; }
+  table.kontak td { padding:10px 4px; border-bottom:1px dotted #999; vertical-align:top; }
+  table.kontak td:first-child { color:#555; width:42%; }
+  table.kontak a { color:#1e7a38; font-weight:bold; text-decoration:none; }
+  .bawah {
+    text-align:center; margin-top:30px; padding-top:16px;
+    border-top:3px double #222;
+    font-size:13px; color:#666; line-height:1.7;
+  }
+  .geser-petunjuk { text-align:center; font-size:13px; color:#888; margin-top:18px; }
+  .titik {
+    position:fixed; left:0; right:0; bottom:22px; z-index:20;
+    display:flex; justify-content:center; gap:8px;
+    pointer-events:none;
+  }
+  .titik i {
+    width:9px; height:9px; border-radius:50%;
+    background:#bbb; border:1px solid #888;
+  }
+  .titik i.aktif { background:#c1272d; }
+  .sponsor {
+    position:fixed; left:12px; bottom:12px; z-index:20;
+    display:flex; align-items:center; gap:7px;
+    background:#0d1b24;
+    color:#fff;
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:11px;
+    line-height:1.2;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .sponsor .kotak-logo {
+    width:22px; height:22px;
+    background:#c1272d;
+    color:#fff;
+    font-family:Georgia, serif;
+    font-weight:bold;
+    font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:4px;
+  }
+  .sponsor small { display:block; color:#b8c4cc; font-size:10px; }
+  .sponsor b { font-size:12px; }
+</style>
+</head>
+<body>
+
+<nav class="menu">
+  <button class="aktif" onclick="keHalaman(0)">Beranda</button>
+  <button onclick="keHalaman(1)">Layanan</button>
+  <button onclick="keHalaman(2)">Order</button>
+  <button onclick="keHalaman(3)">Kontak</button>
+</nav>
+
+<div class="geser" id="geser">
+
+  <!-- HALAMAN 1: BERANDA -->
+  <section class="halaman">
+    <div class="kertas">
+      <div class="atas">
+        <small>SERVICE ELEKTRONIK</small>
+        <h1>ZAFRAN<br><span>SERVICE ELEKTRONIK</span></h1>
+        <p class="slogan">Kulkas, TV, magic com, sound system, dan elektronik rumah tangga lainnya.</p>
+        <div class="panggil">BAWA BARANGNYA KE SINI</div>
+      </div>
+
+      <h2>Selamat Datang</h2>
+      <p>Barang elektronik di rumah rusak? Jangan buru-buru beli baru. Tanyakan dulu saja, siapa tahu masih bisa diperbaiki.</p>
+      <p>Silakan bawa barangnya ke tempat kami. Kalau mau tanya-tanya dulu juga boleh, WhatsApp saja, sebutkan barangnya apa dan rusaknya bagaimana.</p>
+
+      <h2>Yang Sering Diservis</h2>
+      <ul class="layanan">
+        <li onclick="pilih('Kulkas')"><b>Kulkas</b></li>
+        <li onclick="pilih('TV')"><b>TV</b></li>
+        <li onclick="pilih('Magic Com')"><b>Magic Com</b></li>
+        <li onclick="pilih('Sound System')"><b>Sound System</b></li>
+      </ul>
+      <p class="catatan">Daftar lengkapnya ada di halaman Layanan.</p>
+
+      <button class="tombol wa" onclick="keHalaman(2)">Tanya Servis Sekarang</button>
+      <a class="tombol maps" href="https://maps.app.goo.gl/FxH7bE4ErBSCQjN36" target="_blank">Lihat Lokasi di Google Maps</a>
+
+      <p class="geser-petunjuk">Geser ke kiri untuk halaman berikutnya</p>
+      <div class="bawah">Jam buka tidak menentu, WA dulu sebelum datang.</div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: LAYANAN -->
+  <section class="halaman">
+    <div class="kertas">
+      <div class="atas">
+        <small>ZAFRAN SERVICE ELEKTRONIK</small>
+        <h1>DAFTAR<br><span>LAYANAN</span></h1>
+      </div>
+
+      <h2>Yang Bisa Diservis</h2>
+      <p>Di bawah ini barang-barang yang biasa kami terima. Klik barangnya, nanti langsung terisi di formulir order.</p>
+      <ul class="layanan">
+        <li onclick="pilih('Kulkas')"><b>Kulkas</b></li>
+        <li onclick="pilih('TV')"><b>TV</b></li>
+        <li onclick="pilih('Magic Com')"><b>Magic Com</b></li>
+        <li onclick="pilih('Sound System')"><b>Sound System</b></li>
+        <li onclick="pilih('Mesin Cuci')"><b>Mesin Cuci</b></li>
+        <li onclick="pilih('Lainnya')"><b>Lainnya</b></li>
+      </ul>
+
+      <h2>Catatan</h2>
+      <p>Barang di atas belum tentu semuanya bisa diperbaiki. Tergantung kerusakannya dan sparepartnya masih ada atau tidak. Jadi dicek dulu, kalau memang tidak bisa, akan kami sampaikan apa adanya.</p>
+      <p>Barang yang tidak ada di daftar tetap boleh ditanyakan dulu lewat WhatsApp.</p>
+      <p>Biaya servis tergantung kerusakan dan sparepart yang diganti, jadi dicek dulu baru dikasih tahu harganya. Tidak cocok harga, tidak apa-apa.</p>
+
+      <button class="tombol wa" onclick="keHalaman(2)">Tanya Servis</button>
+      <p class="geser-petunjuk">Geser ke kiri untuk order, ke kanan untuk kembali</p>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: ORDER -->
+  <section class="halaman">
+    <div class="kertas">
+      <div class="atas">
+        <small>ZAFRAN SERVICE ELEKTRONIK</small>
+        <h1>FORMULIR<br><span>ORDER</span></h1>
+      </div>
+
+      <h2>Cara Order</h2>
+      <p>Isi formulir di bawah, nanti langsung terkirim ke WhatsApp kami. Kalau bisa, setelah itu kirim juga foto atau video kerusakannya.</p>
+
+      <div class="kotak">
+        <label>Nama</label>
+        <input id="nama" placeholder="Nama Bapak/Ibu">
+
+        <label>Barang yang rusak</label>
+        <input id="barang" placeholder="Contoh: kulkas, tv, kipas angin">
+
+        <label>Merek / tipe</label>
+        <input id="merek" placeholder="Contoh: Sharp, Polytron, Miyako">
+
+        <label>Kerusakannya bagaimana</label>
+        <textarea id="kerusakan" rows="3" placeholder="Ceritakan rusaknya bagaimana"></textarea>
+
+        <button class="tombol wa" onclick="order()">Kirim via WhatsApp</button>
+        <p class="catatan">Pesan masuk ke nomor utama. Kalau belum dibalas, silakan WA nomor cadangan di halaman Kontak.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 4: KONTAK -->
+  <section class="halaman">
+    <div class="kertas">
+      <div class="atas">
+        <small>ZAFRAN SERVICE ELEKTRONIK</small>
+        <h1>KONTAK &<br><span>LOKASI</span></h1>
+      </div>
+
+      <h2>Nomor WhatsApp</h2>
+      <table class="kontak">
+        <tr>
+          <td>Nomor utama</td>
+          <td><a href="https://wa.me/6285646487815?text=Halo%2C%20saya%20mau%20tanya%20servis%20elektronik">0856-4648-7815</a></td>
+        </tr>
+        <tr>
+          <td>Nomor cadangan</td>
+          <td><a href="https://wa.me/6285731267638?text=Halo%2C%20saya%20mau%20tanya%20servis%20elektronik">0857-3126-7638</a></td>
+        </tr>
+        <tr>
+          <td>Jam buka</td>
+          <td>Tidak menentu, silakan WA dulu sebelum datang</td>
+        </tr>
+        <tr>
+          <td>Lokasi</td>
+          <td>Lihat titik lokasi di Google Maps, klik tombol di bawah</td>
+        </tr>
+      </table>
+
+      <a class="tombol maps" href="https://maps.app.goo.gl/FxH7bE4ErBSCQjN36" target="_blank">Lihat Lokasi di Google Maps</a>
+      <a class="tombol wa" href="https://wa.me/6285646487815?text=Halo%2C%20saya%20mau%20tanya%20servis%20elektronik">WA Nomor Utama</a>
+      <a class="tombol wa2" href="https://wa.me/6285731267638?text=Halo%2C%20saya%20mau%20tanya%20servis%20elektronik">WA Nomor Cadangan</a>
+
+      <h2>Sebelum Datang</h2>
+      <p>Karena jam bukanya tidak menentu, lebih baik WA dulu sebelum berangkat, biar tidak kecele. Barang yang besar seperti kulkas atau mesin cuci, tanyakan dulu lewat WhatsApp sebelum dibawa.</p>
+
+      <div class="bawah">
+        Zafran Service Elektronik<br>
+        Terima kasih sudah mampir. Barang rusak jangan langsung dibuang, tanyakan dulu saja.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="titik" id="titik">
+  <i class="aktif"></i><i></i><i></i><i></i>
+</div>
+
+<div class="sponsor" onclick="keHalaman(3)">
+  <div class="kotak-logo">Z</div>
+  <div>
+    <small>Powered by</small>
+    <b>Zafran Service</b>
+  </div>
+</div>
+
+<script>
+  var geser = document.getElementById('geser');
+  var tombolMenu = document.querySelectorAll('.menu button');
+  var titik = document.querySelectorAll('#titik i');
+
+  function keHalaman(nomor) {
+    geser.scrollTo({ left: nomor * geser.clientWidth, behavior: 'smooth' });
+  }
+
+  geser.addEventListener('scroll', function() {
+    var nomor = Math.round(geser.scrollLeft / geser.clientWidth);
+    for (var i = 0; i < tombolMenu.length; i++) {
+      tombolMenu[i].classList.toggle('aktif', i === nomor);
+      titik[i].classList.toggle('aktif', i === nomor);
+    }
+  });
+
+  function pilih(barang) {
+    document.getElementById('barang').value = barang;
+    keHalaman(2);
+  }
+
+  function order() {
+    var nama = document.getElementById('nama').value.trim();
+    var barang = document.getElementById('barang').value;
+    var merek = document.getElementById('merek').value.trim();
+    var kerusakan = document.getElementById('kerusakan').value.trim();
+
+    if (!nama || !barang || !kerusakan) {
+      alert('Nama barang dan kerusakan mohon diisi.');
+      return;
+    }
+
+    var teks = 'Halo, saya mau tanya servis elektronik.\n\n'
+            + 'Nama: ' + nama + '\n'
+            + 'Barang: ' + barang + (merek ? ' (' + merek + ')' : '') + '\n'
+            + 'Kerusakan: ' + kerusakan + '\n\n'
+            + 'Kira-kira bisa diservis tidak ya?';
+
+    window.open('https://wa.me/6285646487815?text=' + encodeURIComponent(teks), '_blank');
+  }
+</script>
+
+</body>
+</html>
